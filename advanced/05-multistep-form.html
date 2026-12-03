@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. Multi-Step Form — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .steps { display: flex; gap: .5rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+    .steps li { flex: 1; text-align: center; padding: .5rem; border-radius: 8px; background: var(--border); font-size: .9rem; }
+    .steps li.current { background: var(--accent); color: #fff; font-weight: 700; }
+    .steps li.done { background: #ddd6fe; }
+    .step-buttons { display: flex; gap: .5rem; justify-content: space-between; }
+    .summary dt { font-weight: 700; }
+    .summary dd { margin: 0 0 .5rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 5</p>
+      <h1>5. Multi-Step Form</h1>
+      <p>Three steps with validation before moving on, a review step and a final submit.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <ol class="steps" aria-label="Progress">
+        <li class="current">1. Account</li>
+        <li>2. Profile</li>
+        <li>3. Review</li>
+      </ol>
+      <p id="progress-text" class="visually-hidden" aria-live="polite">Step 1 of 3</p>
+      <form id="wizard" novalidate>
+        <fieldset data-step="0">
+          <legend>Account</legend>
+          <label for="w-email">Email</label>
+          <input id="w-email" name="email" type="email" required>
+          <label for="w-pass">Password (min 6)</label>
+          <input id="w-pass" name="password" type="password" minlength="6" required>
+        </fieldset>
+        <fieldset data-step="1" hidden>
+          <legend>Profile</legend>
+          <label for="w-name">Full name</label>
+          <input id="w-name" name="name" type="text" required>
+          <label for="w-track">Track</label>
+          <select id="w-track" name="track" required>
+            <option value="">— choose —</option>
+            <option>Front-end</option>
+            <option>Back-end</option>
+            <option>Full-stack</option>
+          </select>
+        </fieldset>
+        <fieldset data-step="2" hidden>
+          <legend>Review</legend>
+          <dl class="summary" id="summary"></dl>
+          <label><input type="checkbox" name="agree" required> I confirm the data is correct</label>
+        </fieldset>
+        <p class="error-msg" id="wizard-error" aria-live="assertive"></p>
+        <div class="step-buttons">
+          <button type="button" class="btn-secondary" id="prev" hidden>← Back</button>
+          <button type="button" id="next">Next →</button>
+          <button type="submit" id="submit" hidden>Submit</button>
+        </div>
+      </form>
+      <p id="done" role="status"></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="04-accordion.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="06-video-player.html">Next →</a></p>
+  </footer>
+  <script>
+    const form = document.getElementById("wizard");
+    const steps = [...form.querySelectorAll("fieldset")];
+    const labels = [...document.querySelectorAll(".steps li")];
+    const prev = document.getElementById("prev"), next = document.getElementById("next"), submit = document.getElementById("submit");
+    const error = document.getElementById("wizard-error");
+    let current = 0;
+
+    function show(i) {
+      steps.forEach((s, n) => (s.hidden = n !== i));
+      labels.forEach((l, n) => { l.className = n === i ? "current" : n < i ? "done" : ""; });
+      prev.hidden = i === 0;
+      next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+      document.getElementById("progress-text").textContent = `Step ${i + 1} of ${steps.length}`;
+      error.textContent = "";
+      if (i === 2) {
+        const d = new FormData(form);
+        document.getElementById("summary").innerHTML = "";
+        for (const [k, v] of [["Email", d.get("email")], ["Name", d.get("name")], ["Track", d.get("track")]]) {
+          const dt = document.createElement("dt"); dt.textContent = k;
+          const dd = document.createElement("dd"); dd.textContent = v;
+          document.getElementById("summary").append(dt, dd);
+        }
+      }
+      steps[i].querySelector("input, select")?.focus();
+    }
+    function stepValid(i) {
+      const invalid = [...steps[i].querySelectorAll("input, select")].find((el) => !el.checkValidity());
+      if (invalid) {
+        error.textContent = `Please check the field “${invalid.labels[0]?.textContent.trim() || invalid.name}”.`;
+        invalid.focus();
+        return false;
+      }
+      return true;
+    }
+    next.addEventListener("click", () => { if (stepValid(current)) show(++current); });
+    prev.addEventListener("click", () => show(--current));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!stepValid(current)) return;
+      form.hidden = true;
+      document.getElementById("done").textContent = "✅ Registration complete! (demo — no data was sent)";
+    });
+  </script>
+</body>
+</html>

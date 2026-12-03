@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10. Sticky Footer Layout — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* The whole page is a flex column; main grows, so the footer is always at the bottom */
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    main { flex: 1; }
+    .site-footer { margin-top: 0; background: var(--surface); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 10</p>
+      <h1>10. Sticky Footer Layout</h1>
+      <p>The footer stays at the bottom of the window even when there is little content.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <p>This page has very little content, but the footer is still at the bottom of the window.</p>
+      <p>Technique: <code>body { display: flex; flex-direction: column; min-height: 100vh; }</code> and <code>main { flex: 1; }</code>.</p>
+      <button type="button" id="add">Add a paragraph</button>
+      <button type="button" class="btn-secondary" id="remove">Remove</button>
+      <div id="extra"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="09-loader.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="11-parallax.html">Next →</a></p>
+  </footer>
+  <script>
+    const extra = document.getElementById("extra");
+    document.getElementById("add").addEventListener("click", () => {
+      const p = document.createElement("p");
+      p.textContent = "More content… the footer moves down naturally when the page gets long.";
+      extra.append(p);
+    });
+    document.getElementById("remove").addEventListener("click", () => extra.lastElementChild?.remove());
+  </script>
+</body>
+</html>

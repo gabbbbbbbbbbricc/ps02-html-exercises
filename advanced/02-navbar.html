@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Responsive Navigation Bar — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .navbar { display: flex; align-items: center; justify-content: space-between; background: #1f1b2e; color: #fff; padding: .75rem 1.25rem; border-radius: 12px; position: relative; }
+    .logo { font-weight: 800; font-size: 1.2rem; }
+    .nav-links { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: #fff; text-decoration: none; padding: .5rem .9rem; border-radius: 8px; display: block; }
+    .nav-links a:hover { background: rgb(255 255 255 / .12); }
+    .hamburger { display: none; background: none; padding: .4rem; }
+    .hamburger span { display: block; width: 26px; height: 3px; background: #fff; margin: 5px 0; border-radius: 2px; transition: .3s; }
+    @media (max-width: 720px) {
+      .hamburger { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: #1f1b2e; padding: .5rem; border-radius: 0 0 12px 12px; z-index: 5; }
+      .nav-links.open { display: flex; }
+      .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 2</p>
+      <h1>2. Responsive Navigation Bar</h1>
+      <p>Full menu on wide screens; collapses into a hamburger button below 720px. Resize the window to test.</p>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="navbar" aria-label="Demo navigation">
+      <span class="logo">&lt;Amina/&gt;</span>
+      <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <section class="card" style="margin-top:1.5rem">
+      <h2>How it works</h2>
+      <p>A CSS media query hides the links and shows the hamburger button on small screens. JavaScript toggles the <code>open</code> class and updates <code>aria-expanded</code> for screen readers.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="01-product.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="03-blog.html">Next →</a></p>
+  </footer>
+  <script>
+    const burger = document.querySelector(".hamburger");
+    const links = document.getElementById("nav-links");
+    burger.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+  </script>
+</body>
+</html>

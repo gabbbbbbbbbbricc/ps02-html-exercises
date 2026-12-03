@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>17. Custom File Upload — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .dropzone { border: 2px dashed var(--accent); border-radius: 14px; padding: 2rem; text-align: center; background: rgb(124 58 237 / .04); }
+    .dropzone.dragover { background: rgb(124 58 237 / .12); }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .file-input:focus-visible + label { outline: 3px solid rgb(124 58 237 / .45); outline-offset: 2px; }
+    .file-list { list-style: none; padding: 0; margin-top: 1rem; text-align: left; }
+    .file-list li { display: flex; justify-content: space-between; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: .4rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 17</p>
+      <h1>17. Custom File Upload Interface</h1>
+      <p>The real &lt;input type=&quot;file&quot;&gt; is hidden; a styled label opens it and the chosen file names are shown. Drag &amp; drop also works.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card dropzone" id="dropzone">
+      <input type="file" id="files" class="file-input" multiple>
+      <label for="files" class="btn">📁 Choose files</label>
+      <p class="muted">…or drag files here</p>
+      <p id="file-summary" role="status">No file selected</p>
+      <ul class="file-list" id="file-list"></ul>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="16-dashboard.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="18-infinite-scroll.html">Next →</a></p>
+  </footer>
+  <script>
+    const input = document.getElementById("files");
+    const list = document.getElementById("file-list");
+    const summary = document.getElementById("file-summary");
+    const zone = document.getElementById("dropzone");
+    const size = (b) => (b < 1024 ? b + " B" : b < 1048576 ? (b / 1024).toFixed(1) + " KB" : (b / 1048576).toFixed(1) + " MB");
+
+    function show(files) {
+      list.innerHTML = "";
+      summary.textContent = files.length ? `${files.length} file(s) selected` : "No file selected";
+      for (const f of files) {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = f.name;
+        const s = document.createElement("span");
+        s.className = "muted";
+        s.textContent = size(f.size);
+        li.append(name, s);
+        list.append(li);
+      }
+    }
+    input.addEventListener("change", () => show(input.files));
+    ["dragenter", "dragover"].forEach((t) => zone.addEventListener(t, (e) => { e.preventDefault(); zone.classList.add("dragover"); }));
+    ["dragleave", "drop"].forEach((t) => zone.addEventListener(t, () => zone.classList.remove("dragover")));
+    zone.addEventListener("drop", (e) => { e.preventDefault(); input.files = e.dataTransfer.files; show(input.files); });
+  </script>
+</body>
+</html>

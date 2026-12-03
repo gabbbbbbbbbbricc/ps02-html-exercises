@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — Amina Shaidullaeva</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .profile { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; align-items: center; }
+    @media (max-width: 640px) { .profile { grid-template-columns: 1fr; text-align: center; } .profile img { margin: 0 auto; } }
+    .profile img { width: 200px; border-radius: 50%; border: 6px solid #ede9fe; }
+    .social { display: flex; gap: .5rem; flex-wrap: wrap; list-style: none; padding: 0; }
+    @media (max-width: 640px) { .social { justify-content: center; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="index.html">PS 02</a> / Assignment 1</p>
+      <h1>Student Profile Page</h1>
+      <p>Week 2 · Assignment 1 — name, bio, photo, social links and a contact form.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card profile">
+      <img src="assets/img/avatar.svg" alt="Profile picture placeholder" width="200" height="200">
+      <div>
+        <h2>Amina Shaidullaeva</h2>
+        <p class="muted">Software Engineering student · Engineering College, Bishkek</p>
+        <p>I am learning front-end development and enjoy turning designs into clean, accessible web pages.
+           My favorite topics so far are CSS layouts and React components. In my free time I like UI design and photography.</p>
+        <nav aria-label="Social media">
+          <ul class="social">
+            <li><a class="btn" href="https://github.com/gabbbbbbbbbbricc" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a class="btn btn-secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a class="btn btn-secondary" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a class="btn btn-secondary" href="https://t.me/" target="_blank" rel="noopener">Telegram</a></li>
+          </ul>
+        </nav>
+      </div>
+    </article>
+
+    <section class="card" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact me</h2>
+      <form action="#" onsubmit="event.preventDefault(); document.getElementById('p-status').textContent = 'Thanks, ' + this.name.value + '! (demo form)'; this.reset();">
+        <label for="p-name">Name</label>
+        <input id="p-name" name="name" type="text" required autocomplete="name">
+        <label for="p-email">Email</label>
+        <input id="p-email" name="email" type="email" required autocomplete="email">
+        <button type="submit">Submit</button>
+        <p id="p-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Amina Shaidullaeva · <a href="index.html">← Back to all exercises</a>
+  </footer>
+</body>
+</html>

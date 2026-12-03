@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7. Interactive SVG Graphic — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    svg .region { fill: #c4b5fd; stroke: #fff; stroke-width: 3; cursor: pointer; transition: fill .2s; }
+    svg .region:hover, svg .region:focus { fill: var(--accent-2); outline: none; }
+    svg .region.selected { fill: var(--accent); }
+    svg text { pointer-events: none; font: 600 14px "Segoe UI", sans-serif; fill: #1f1b2e; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 7</p>
+      <h1>7. Interactive SVG Graphic</h1>
+      <p>Hover a shape to change its color, click (or press Enter) to select it.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <svg viewBox="0 0 420 260" width="100%" style="max-width:560px" role="group" aria-label="Interactive shapes">
+        <rect class="region" tabindex="0" role="button" aria-label="Square: HTML" x="20" y="30" width="110" height="110" rx="12" data-name="HTML — structure"/>
+        <circle class="region" tabindex="0" role="button" aria-label="Circle: CSS" cx="215" cy="85" r="58" data-name="CSS — style"/>
+        <polygon class="region" tabindex="0" role="button" aria-label="Triangle: JavaScript" points="345,25 405,140 285,140" data-name="JavaScript — behavior"/>
+        <text x="52" y="90">HTML</text><text x="200" y="90">CSS</text><text x="335" y="115">JS</text>
+        <rect class="region" tabindex="0" role="button" aria-label="Bar: React" x="20" y="175" width="385" height="60" rx="30" data-name="React — components"/>
+        <text x="188" y="210">React</text>
+      </svg>
+      <p id="svg-info" role="status">Selected: nothing yet</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="06-video-player.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="08-validation-form.html">Next →</a></p>
+  </footer>
+  <script>
+    const regions = document.querySelectorAll(".region");
+    const info = document.getElementById("svg-info");
+    regions.forEach((r) => {
+      const select = () => {
+        regions.forEach((x) => x.classList.remove("selected"));
+        r.classList.add("selected");
+        info.textContent = "Selected: " + r.dataset.name;
+      };
+      r.addEventListener("click", select);
+      r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+HTML cheat sheet — PS 02
+=========================
+<!DOCTYPE html>      document type
+<html lang="en">     root element + language
+<head>               metadata: <meta charset>, <title>, <link>
+<body>               visible content
+
+Text:     <h1>-<h6>, <p>, <strong>, <em>, <b>, <i>, <br>, <hr>
+Lists:    <ul>, <ol>, <li>, <dl>, <dt>, <dd>
+Links:    <a href="..." target="_blank" download>
+Media:    <img src alt>, <video controls>, <audio controls>, <iframe>
+Tables:   <table>, <caption>, <thead>, <tbody>, <tr>, <th>, <td>
+Forms:    <form>, <label for>, <input>, <select>, <textarea>, <fieldset>, <legend>, <button>
+Semantic: <header>, <nav>, <main>, <section>, <article>, <aside>, <footer>, <figure>, <figcaption>

@@ -1,0 +1,13 @@
+{
+  "name": "PS 02 — PWA Demo",
+  "short_name": "PS02 PWA",
+  "description": "Advanced HTML exercise 15: a simple Progressive Web App.",
+  "start_url": "./15-pwa.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8ff",
+  "theme_color": "#7c3aed",
+  "icons": [
+    { "src": "../assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

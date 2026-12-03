@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Accessible Accordion — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .accordion { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+    .accordion h3 { margin: 0; }
+    .accordion-trigger { width: 100%; text-align: left; background: var(--surface); color: var(--text); border-radius: 0; padding: 1rem 1.25rem; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); font-weight: 600; }
+    .accordion-trigger::after { content: "+"; font-size: 1.3rem; line-height: 1; }
+    .accordion-trigger[aria-expanded="true"]::after { content: "–"; }
+    .accordion-trigger:hover { background: rgb(124 58 237 / .06); filter: none; }
+    .accordion-panel { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 4</p>
+      <h1>4. Accessible Accordion</h1>
+      <p>Buttons with aria-expanded / aria-controls, panels with role=&quot;region&quot;. Keyboard: Tab, Enter/Space, ↑ ↓, Home, End.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="accordion" id="faq">
+      <h3><button type="button" class="accordion-trigger" id="acc-1" aria-expanded="true" aria-controls="panel-1">What is HTML?</button></h3>
+      <div class="accordion-panel" id="panel-1" role="region" aria-labelledby="acc-1">
+        <p>HTML is the markup language that gives a web page its structure.</p>
+      </div>
+      <h3><button type="button" class="accordion-trigger" id="acc-2" aria-expanded="false" aria-controls="panel-2">What is CSS?</button></h3>
+      <div class="accordion-panel" id="panel-2" role="region" aria-labelledby="acc-2" hidden>
+        <p>CSS describes how HTML elements look: colors, fonts, layout and animations.</p>
+      </div>
+      <h3><button type="button" class="accordion-trigger" id="acc-3" aria-expanded="false" aria-controls="panel-3">What is JavaScript?</button></h3>
+      <div class="accordion-panel" id="panel-3" role="region" aria-labelledby="acc-3" hidden>
+        <p>JavaScript is a programming language that makes pages interactive.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="03-blog.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="05-multistep-form.html">Next →</a></p>
+  </footer>
+  <script>
+    const triggers = [...document.querySelectorAll(".accordion-trigger")];
+    triggers.forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        document.getElementById(btn.getAttribute("aria-controls")).hidden = expanded;
+      });
+      btn.addEventListener("keydown", (e) => {
+        const keys = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: triggers.length - 1 };
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        triggers[(keys[e.key] + triggers.length) % triggers.length].focus();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+/* PS 02 — shared site styles (Amina Shaidullaeva) */
+:root {
+  --bg: #faf8ff;
+  --surface: #ffffff;
+  --text: #1f1b2e;
+  --muted: #6b6585;
+  --accent: #7c3aed;
+  --accent-2: #db2777;
+  --border: #e7e3f3;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgb(76 29 149 / 0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #14121c;
+  --surface: #1e1b2b;
+  --text: #ece9f7;
+  --muted: #a49fbd;
+  --border: #322d45;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; }
+
+/* ---------- Site header / footer ---------- */
+.site-header {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #fff;
+  padding: 2.5rem 1.5rem 2rem;
+}
+.site-header .inner, .site-footer .inner, .container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.site-header h1 { margin: 0 0 0.5rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.site-header p { margin: 0.25rem 0; max-width: 70ch; opacity: 0.95; }
+.site-header a { color: #fff; }
+.breadcrumb { font-size: 0.9rem; margin-bottom: 0.75rem; opacity: 0.9; }
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+.container { padding: 1.5rem; }
+
+/* ---------- Cards / exercise blocks ---------- */
+.card, .exercise {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.25rem;
+}
+.exercise h2, .exercise h3 { margin-top: 0; }
+.exercise .task {
+  color: var(--muted);
+  font-size: 0.92rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.75rem;
+  margin: 0 0 1rem;
+}
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+}
+
+/* ---------- Index: list of exercises ---------- */
+.ex-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+.ex-grid a {
+  display: block;
+  height: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.15s, border-color 0.15s;
+}
+.ex-grid a:hover { transform: translateY(-2px); border-color: var(--accent); }
+.ex-grid small { display: block; color: var(--muted); }
+
+.level-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: var(--accent);
+}
+
+/* ---------- Common elements ---------- */
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; }
+th { background: rgb(124 58 237 / 0.08); }
+caption { font-weight: 700; padding: 0.5rem; caption-side: top; }
+
+form { display: grid; gap: 0.75rem; max-width: 520px; }
+label { font-weight: 600; }
+input, select, textarea {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+input[type=checkbox], input[type=radio], input[type=range], input[type=color] { width: auto; }
+fieldset { border: 1.5px solid var(--border); border-radius: 10px; padding: 1rem; }
+legend { font-weight: 700; padding: 0 0.4rem; }
+
+button, .btn {
+  font: inherit;
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .btn:hover { filter: brightness(1.1); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgb(124 58 237 / 0.45);
+  outline-offset: 2px;
+}
+.btn-secondary { background: var(--border); color: var(--text); }
+.site-header .btn-secondary { background: #fff; color: var(--accent); font-weight: 600; }
+
+.back { display: inline-block; margin-bottom: 1rem; }
+.muted { color: var(--muted); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.error-msg { color: #dc2626; font-size: 0.85rem; min-height: 1.2em; }
+input.invalid, select.invalid, textarea.invalid { border-color: #dc2626; }
+input.valid { border-color: #16a34a; }

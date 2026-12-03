@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20. Accessible Drag and Drop — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 720px) { .board { grid-template-columns: 1fr; } }
+    .column { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; min-height: 220px; }
+    .column.over { border-color: var(--accent); background: rgb(124 58 237 / .06); }
+    .column h2 { font-size: 1.05rem; margin-top: 0; }
+    .column ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; min-height: 120px; }
+    .task-item { padding: .6rem .8rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); cursor: grab; }
+    .task-item[aria-grabbed="true"] { outline: 3px solid var(--accent-2); }
+    .task-item:focus-visible { outline: 3px solid var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 20</p>
+      <h1>20. Accessible Drag-and-Drop Interface</h1>
+      <p>Drag cards with the mouse — or with the keyboard: Tab to a card, Space to pick it up, ← → to move between columns, Space to drop, Esc to cancel.</p>
+    </div>
+  </header>
+  <main class="container">
+    <p id="dnd-help" class="visually-hidden">Press Space to pick up a task. Use left and right arrow keys to move it to another column. Press Space again to drop, Escape to cancel.</p>
+    <div class="board">
+      <section class="column" data-col="todo" aria-labelledby="col-todo">
+        <h2 id="col-todo">To do</h2>
+        <ul role="list">
+          <li class="task-item" draggable="true" tabindex="0" aria-grabbed="false" aria-describedby="dnd-help">Read MDN HTML basics</li>
+          <li class="task-item" draggable="true" tabindex="0" aria-grabbed="false" aria-describedby="dnd-help">Make a wireframe</li>
+          <li class="task-item" draggable="true" tabindex="0" aria-grabbed="false" aria-describedby="dnd-help">Write the contact form</li>
+        </ul>
+      </section>
+      <section class="column" data-col="doing" aria-labelledby="col-doing">
+        <h2 id="col-doing">In progress</h2>
+        <ul role="list">
+          <li class="task-item" draggable="true" tabindex="0" aria-grabbed="false" aria-describedby="dnd-help">Style the navbar</li>
+        </ul>
+      </section>
+      <section class="column" data-col="done" aria-labelledby="col-done">
+        <h2 id="col-done">Done</h2>
+        <ul role="list">
+          <li class="task-item" draggable="true" tabindex="0" aria-grabbed="false" aria-describedby="dnd-help">Set up GitHub repo</li>
+        </ul>
+      </section>
+    </div>
+    <p id="dnd-live" class="visually-hidden" aria-live="assertive"></p>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="19-localization.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> </p>
+  </footer>
+  <script>
+    const columns = [...document.querySelectorAll(".column")];
+    const live = document.getElementById("dnd-live");
+    const colName = (col) => col.querySelector("h2").textContent;
+    let dragged = null;
+
+    // Mouse drag & drop (HTML5 Drag and Drop API)
+    document.addEventListener("dragstart", (e) => {
+      if (!e.target.classList?.contains("task-item")) return;
+      dragged = e.target;
+      dragged.setAttribute("aria-grabbed", "true");
+      e.dataTransfer.effectAllowed = "move";
+    });
+    document.addEventListener("dragend", () => {
+      dragged?.setAttribute("aria-grabbed", "false");
+      columns.forEach((c) => c.classList.remove("over"));
+    });
+    columns.forEach((col) => {
+      col.addEventListener("dragover", (e) => { e.preventDefault(); col.classList.add("over"); });
+      col.addEventListener("dragleave", () => col.classList.remove("over"));
+      col.addEventListener("drop", (e) => {
+        e.preventDefault();
+        col.classList.remove("over");
+        if (!dragged) return;
+        col.querySelector("ul").append(dragged);
+        live.textContent = `${dragged.textContent} moved to ${colName(col)}.`;
+        dragged = null;
+      });
+    });
+
+    // Keyboard alternative
+    let grabbed = null, origin = null;
+    document.addEventListener("keydown", (e) => {
+      const item = e.target.closest?.(".task-item");
+      if (!item) return;
+      const col = item.closest(".column");
+      if (e.key === " ") {
+        e.preventDefault();
+        if (!grabbed) {
+          grabbed = item; origin = col;
+          item.setAttribute("aria-grabbed", "true");
+          live.textContent = `${item.textContent} picked up in ${colName(col)}. Use arrow keys to move.`;
+        } else {
+          grabbed.setAttribute("aria-grabbed", "false");
+          live.textContent = `${grabbed.textContent} dropped in ${colName(col)}.`;
+          grabbed = null;
+        }
+      } else if (grabbed && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+        e.preventDefault();
+        const i = columns.indexOf(col) + (e.key === "ArrowRight" ? 1 : -1);
+        if (i < 0 || i >= columns.length) return;
+        columns[i].querySelector("ul").append(grabbed);
+        grabbed.focus();
+        live.textContent = `Moved to ${colName(columns[i])}.`;
+      } else if (grabbed && e.key === "Escape") {
+        origin.querySelector("ul").append(grabbed);
+        grabbed.setAttribute("aria-grabbed", "false");
+        grabbed.focus();
+        live.textContent = "Move cancelled.";
+        grabbed = null;
+      }
+    });
+  </script>
+</body>
+</html>

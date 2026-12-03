@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14. Dark Mode Toggle — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // Apply the saved theme before the page is drawn (no flash of the wrong theme)
+    const saved = localStorage.getItem("theme");
+    const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
+  </script>
+  <style>
+    .toggle { position: fixed; top: 1rem; right: 1rem; z-index: 10; }
+    body, .card { transition: background-color .3s, color .3s; }
+    .demo-colors { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .demo-colors div { padding: 1rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); min-width: 140px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 14</p>
+      <h1>14. Dark Mode Toggle</h1>
+      <p>The theme is built with CSS variables (see :root and [data-theme=&quot;dark&quot;] in style.css). The choice is saved in localStorage.</p>
+    </div>
+  </header>
+  <main class="container">
+    <button type="button" class="toggle" id="theme-toggle" aria-pressed="false">🌙 Dark mode</button>
+    <div class="card">
+      <h2>CSS variables in action</h2>
+      <p>Every color on this site comes from a variable such as <code>var(--bg)</code> or <code>var(--text)</code>. Dark mode only redefines the variables.</p>
+      <div class="demo-colors">
+        <div>--bg</div>
+        <div style="background:var(--surface)">--surface</div>
+        <div style="background:var(--accent);color:#fff">--accent</div>
+        <div style="color:var(--muted)">--muted text</div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="13-complex-form.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="15-pwa.html">Next →</a></p>
+  </footer>
+  <script>
+    const btn = document.getElementById("theme-toggle");
+    const render = () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      btn.textContent = dark ? "☀️ Light mode" : "🌙 Dark mode";
+      btn.setAttribute("aria-pressed", String(dark));
+    };
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("theme", next);
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13. Complex Form with Custom Errors — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    output { font-weight: 700; color: var(--accent); }
+    .swatch { display: inline-block; width: 1.2em; height: 1.2em; border-radius: 4px; vertical-align: middle; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 13</p>
+      <h1>13. Complex Form with Validation and Error Handling</h1>
+      <p>Date, time, range, color, number and select inputs with custom error messages.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <form id="event-form" novalidate>
+        <label for="e-title">Event title</label>
+        <input id="e-title" name="title" type="text" required maxlength="40">
+        <p class="error-msg" data-for="e-title"></p>
+
+        <div class="row">
+          <div>
+            <label for="e-date">Date</label>
+            <input id="e-date" name="date" type="date" required>
+            <p class="error-msg" data-for="e-date"></p>
+          </div>
+          <div>
+            <label for="e-time">Start time (08:00–20:00)</label>
+            <input id="e-time" name="time" type="time" min="08:00" max="20:00" required>
+            <p class="error-msg" data-for="e-time"></p>
+          </div>
+        </div>
+
+        <label for="e-guests">Guests: <output id="guests-out">20</output></label>
+        <input id="e-guests" name="guests" type="range" min="5" max="200" step="5" value="20">
+
+        <div class="row">
+          <div>
+            <label for="e-color">Theme color <span class="swatch" id="swatch" style="background:#7c3aed"></span></label>
+            <input id="e-color" name="color" type="color" value="#7c3aed">
+            <p class="error-msg" data-for="e-color"></p>
+          </div>
+          <div>
+            <label for="e-budget">Budget (USD)</label>
+            <input id="e-budget" name="budget" type="number" min="50" step="10" required>
+            <p class="error-msg" data-for="e-budget"></p>
+          </div>
+        </div>
+
+        <label for="e-type">Event type</label>
+        <select id="e-type" name="type" required>
+          <option value="">— choose —</option>
+          <option>Workshop</option><option>Hackathon</option><option>Meetup</option>
+        </select>
+        <p class="error-msg" data-for="e-type"></p>
+
+        <button type="submit">Create event</button>
+        <p id="e-status" role="status"></p>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="12-sticky-sidebar.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="14-dark-mode.html">Next →</a></p>
+  </footer>
+  <script>
+    const form = document.getElementById("event-form");
+    const today = new Date().toISOString().slice(0, 10);
+    form.date.min = today;
+    form.guests.addEventListener("input", () => (document.getElementById("guests-out").value = form.guests.value));
+    form.color.addEventListener("input", () => (document.getElementById("swatch").style.background = form.color.value));
+
+    const rules = {
+      title: (el) => (el.value.trim() ? "" : "Please give your event a title."),
+      date: (el) => (!el.value ? "Choose a date." : el.value < today ? "The date cannot be in the past." : ""),
+      time: (el) => (!el.value ? "Choose a start time." : el.validity.rangeUnderflow || el.validity.rangeOverflow ? "Events can start between 08:00 and 20:00." : ""),
+      color: (el) => (el.value.toLowerCase() === "#ffffff" ? "White is not visible on our posters — pick another color." : ""),
+      budget: (el) => (el.value === "" ? "Enter a budget." : Number(el.value) < 50 ? "Minimum budget is $50." : ""),
+      type: (el) => (el.value ? "" : "Select an event type."),
+    };
+    function validate(name) {
+      const el = form.elements[name];
+      const msg = rules[name](el);
+      form.querySelector(`[data-for="${el.id}"]`).textContent = msg;
+      el.classList.toggle("invalid", !!msg);
+      el.setAttribute("aria-invalid", String(!!msg));
+      return !msg;
+    }
+    Object.keys(rules).forEach((n) => form.elements[n].addEventListener("change", () => validate(n)));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ok = Object.keys(rules).map(validate).every(Boolean);
+      const status = document.getElementById("e-status");
+      if (!ok) { status.textContent = "Please fix the highlighted fields."; form.querySelector(".invalid").focus(); return; }
+      status.textContent = `✅ “${form.title.value}” on ${form.date.value} at ${form.time.value} for ${form.guests.value} guests.`;
+    });
+  </script>
+</body>
+</html>

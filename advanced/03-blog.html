@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Blog Layout with Grid & Flexbox — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .blog { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+    @media (max-width: 800px) { .blog { grid-template-columns: 1fr; } }
+    .post { display: flex; gap: 1rem; }
+    .post img { width: 180px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    @media (max-width: 520px) { .post { flex-direction: column; } .post img { width: 100%; } }
+    .post h3 { margin: 0 0 .25rem; }
+    .meta { font-size: .85rem; color: var(--muted); }
+    aside .card ul { padding-left: 1.1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tags span { background: #ede9fe; color: var(--accent); padding: .2rem .6rem; border-radius: 999px; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 3</p>
+      <h1>3. Blog Layout with Grid &amp; Flexbox</h1>
+      <p>CSS Grid creates the two columns (posts + sidebar); Flexbox arranges each post card.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="blog">
+      <section aria-label="Posts">
+        <article class="card post">
+          <img src="../assets/img/mountains.svg" alt="Mountains illustration">
+          <div>
+            <h3>Why I started learning web development</h3>
+            <p class="meta">Dec 1, 2026 · 4 min read</p>
+            <p>Building something that anyone can open in a browser feels like magic. Here is how my journey started…</p>
+            <a href="#">Read more →</a>
+          </div>
+        </article>
+        <article class="card post">
+          <img src="../assets/img/lake.svg" alt="Lake illustration">
+          <div>
+            <h3>Flexbox vs Grid: when to use which</h3>
+            <p class="meta">Nov 22, 2026 · 6 min read</p>
+            <p>Flexbox is one-dimensional, Grid is two-dimensional. In practice I use both on the same page…</p>
+            <a href="#">Read more →</a>
+          </div>
+        </article>
+        <article class="card post">
+          <img src="../assets/img/city.svg" alt="City illustration">
+          <div>
+            <h3>My first React component</h3>
+            <p class="meta">Nov 15, 2026 · 3 min read</p>
+            <p>Props, state and JSX — the three things that finally made React click for me.</p>
+            <a href="#">Read more →</a>
+          </div>
+        </article>
+      </section>
+      <aside aria-label="Sidebar">
+        <div class="card">
+          <h3>About the author</h3>
+          <p>Amina — a Software Engineering student who loves clean UI.</p>
+        </div>
+        <div class="card">
+          <h3>Categories</h3>
+          <ul><li><a href="#">HTML &amp; CSS</a></li><li><a href="#">JavaScript</a></li><li><a href="#">React</a></li></ul>
+        </div>
+        <div class="card">
+          <h3>Tags</h3>
+          <div class="tags"><span>grid</span><span>flexbox</span><span>a11y</span><span>react</span><span>ux</span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="02-navbar.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="04-accordion.html">Next →</a></p>
+  </footer>
+</body>
+</html>

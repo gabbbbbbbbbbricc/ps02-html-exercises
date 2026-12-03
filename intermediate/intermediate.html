@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intermediate HTML Exercises — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- I19. Icon font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- I16. Internal stylesheet -->
+  <style>
+    #i16 h3 { color: #db2777; font-size: 1.4rem; }
+    #i16 p { color: #0f766e; font-size: 1.1rem; }
+
+    /* I3. Media query: background changes on screens narrower than 600px */
+    body { transition: background-color .3s; }
+    @media (max-width: 600px) {
+      body { background-color: #fde68a; }
+    }
+
+    /* I5. Responsive gallery */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .gallery figure { margin: 0; background: var(--bg); border-radius: 10px; overflow: hidden; }
+    .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .gallery figcaption { padding: .5rem .75rem; font-size: .9rem; }
+
+    /* I11. Div layout */
+    .layout { display: grid; gap: .5rem; text-align: center; }
+    .layout > div { padding: 1rem; border-radius: 8px; color: #fff; }
+    .layout-header { background: #7c3aed; }
+    .layout-main { background: #0ea5e9; min-height: 120px; }
+    .layout-footer { background: #475569; }
+
+    /* I18. Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / .5); display: grid; place-items: center; z-index: 50; }
+    .modal-backdrop[hidden] { display: none; }
+    .modal { background: var(--surface); padding: 1.5rem; border-radius: 14px; max-width: 360px; width: 90%; }
+
+    .icons i { font-size: 1.8rem; margin-right: 1rem; color: var(--accent); }
+    .responsive-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <!-- I12. Semantic HTML5: header, nav, main, section, article, footer -->
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / Intermediate</p>
+      <h1>Intermediate Level HTML Exercises</h1>
+      <p>Exercises 1–20. This page itself is built with semantic HTML5 elements (exercise 12).
+         Make the window narrower than 600px to see the media query (exercise 3).</p>
+    </div>
+  </header>
+
+  <nav class="container" aria-label="Exercises">
+    <ul class="ex-grid">
+      <li><a href="home.html">1. Multipage website</a></li>
+      <li><a href="#i2">2. Contact form</a></li>
+      <li><a href="#i3">3. Media queries</a></li>
+      <li><a href="#i4">4. YouTube video</a></li>
+      <li><a href="#i5">5. Image gallery</a></li>
+      <li><a href="#i6">6. Dropdown</a></li>
+      <li><a href="#i7">7. Fieldset &amp; legend</a></li>
+      <li><a href="#i8">8. Audio</a></li>
+      <li><a href="#i9">9. Table with caption</a></li>
+      <li><a href="#i10">10. Google Map</a></li>
+      <li><a href="#i11">11. Div layout</a></li>
+      <li><a href="#i12">12. Semantic HTML5</a></li>
+      <li><a href="#i13">13. Accessible form</a></li>
+      <li><a href="#i14">14. Progress bar</a></li>
+      <li><a href="#i15">15. Download link</a></li>
+      <li><a href="#i16">16. Internal CSS</a></li>
+      <li><a href="#i17">17. Newsletter form</a></li>
+      <li><a href="#i18">18. Modal popup</a></li>
+      <li><a href="#i19">19. Icon font</a></li>
+      <li><a href="#i20">20. Canvas</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <article class="exercise" id="i1">
+      <h2><span class="num">1</span>Multipage website</h2>
+      <p class="task">Three pages with shared navigation.</p>
+      <p><a class="btn" href="home.html">Home</a> <a class="btn" href="about.html">About</a> <a class="btn" href="contact.html">Contact</a></p>
+    </article>
+
+    <article class="exercise" id="i2">
+      <h2><span class="num">2</span>Contact form</h2>
+      <form action="#" onsubmit="event.preventDefault(); this.querySelector('.status').textContent = 'Message sent (demo).'; this.reset();">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" type="text" required>
+        <label for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" required>
+        <label for="c-subject">Subject</label>
+        <input id="c-subject" name="subject" type="text" required>
+        <label for="c-message">Message</label>
+        <textarea id="c-message" name="message" rows="4" required></textarea>
+        <button type="submit">Send</button>
+        <p class="status" role="status"></p>
+      </form>
+    </article>
+
+    <article class="exercise" id="i3">
+      <h2><span class="num">3</span>Media queries</h2>
+      <p class="task">In the &lt;style&gt; block: <code>@media (max-width: 600px) { body { background-color: #fde68a; } }</code></p>
+      <p>Resize the browser window (or use DevTools device mode) to below 600px — the page background turns yellow.</p>
+    </article>
+
+    <article class="exercise" id="i4">
+      <h2><span class="num">4</span>YouTube video (autoplay + controls)</h2>
+      <p class="muted">Browsers only allow autoplay when the video is muted, so <code>mute=1</code> is added.</p>
+      <iframe class="responsive-frame"
+              src="https://www.youtube.com/embed/qz0aGYrrlhU?autoplay=1&amp;mute=1&amp;controls=1"
+              title="HTML tutorial video"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen loading="lazy"></iframe>
+    </article>
+
+    <article class="exercise" id="i5">
+      <h2><span class="num">5</span>Responsive image gallery</h2>
+      <div class="gallery">
+        <figure>
+          <img src="../assets/img/mountains.svg" alt="Purple mountains illustration">
+          <figcaption>Ala-Archa National Park</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/lake.svg" alt="Blue lake illustration">
+          <figcaption>Issyk-Kul Lake</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/city.svg" alt="Orange city illustration">
+          <figcaption>Bishkek city</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/desert.svg" alt="Pink highland illustration">
+          <figcaption>Song-Kul Lake</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="exercise" id="i6">
+      <h2><span class="num">6</span>Dropdown menu</h2>
+      <label for="course-select">Choose a course</label>
+      <select id="course-select" name="course">
+        <option value="">— select —</option>
+        <option value="web1">Web Programming 1</option>
+        <option value="db">Databases</option>
+        <option value="algo">Algorithms</option>
+      </select>
+    </article>
+
+    <article class="exercise" id="i7">
+      <h2><span class="num">7</span>Fieldset and legend</h2>
+      <form action="#" onsubmit="event.preventDefault();">
+        <fieldset>
+          <legend>Personal information</legend>
+          <label for="f-first">First name</label>
+          <input id="f-first" type="text">
+          <label for="f-last">Last name</label>
+          <input id="f-last" type="text">
+        </fieldset>
+        <fieldset>
+          <legend>Preferred contact</legend>
+          <label><input type="radio" name="contact" value="email" checked> Email</label>
+          <label><input type="radio" name="contact" value="phone"> Phone</label>
+        </fieldset>
+      </form>
+    </article>
+
+    <article class="exercise" id="i8">
+      <h2><span class="num">8</span>Audio</h2>
+      <audio controls preload="none">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </article>
+
+    <article class="exercise" id="i9">
+      <h2><span class="num">9</span>Table with a caption (3 columns × 4 rows)</h2>
+      <table>
+        <caption>My weekly schedule</caption>
+        <thead>
+          <tr><th>Day</th><th>Subject</th><th>Room</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Monday</td><td>Web Programming</td><td>204</td></tr>
+          <tr><td>Tuesday</td><td>Databases</td><td>310</td></tr>
+          <tr><td>Wednesday</td><td>English</td><td>105</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="exercise" id="i10">
+      <h2><span class="num">10</span>Google Map with iframe</h2>
+      <iframe class="responsive-frame"
+              src="https://www.google.com/maps?q=Bishkek,Kyrgyzstan&amp;output=embed"
+              title="Map of Bishkek" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </article>
+
+    <article class="exercise" id="i11">
+      <h2><span class="num">11</span>Basic layout with divs</h2>
+      <div class="layout">
+        <div class="layout-header">Header</div>
+        <div class="layout-main">Main content</div>
+        <div class="layout-footer">Footer</div>
+      </div>
+    </article>
+
+    <section class="exercise" id="i12">
+      <h2><span class="num">12</span>Semantic HTML5</h2>
+      <p>The div layout from exercise 11, redesigned with semantic elements:</p>
+      <div class="layout">
+        <header class="layout-header">&lt;header&gt;</header>
+        <nav class="layout-footer">&lt;nav&gt;</nav>
+        <section class="layout-main">
+          &lt;section&gt;
+          <article>&lt;article&gt; — a self-contained piece of content</article>
+        </section>
+        <footer class="layout-footer">&lt;footer&gt;</footer>
+      </div>
+    </section>
+
+    <article class="exercise" id="i13">
+      <h2><span class="num">13</span>Accessible form (labels + aria)</h2>
+      <form action="#" novalidate aria-labelledby="i13-title"
+            onsubmit="event.preventDefault(); const e=this.email, msg=document.getElementById('i13-error'); const ok=e.checkValidity(); e.setAttribute('aria-invalid', String(!ok)); msg.textContent = ok ? '' : 'Please enter a valid email address.'; if (ok) msg.textContent = 'Subscribed!';">
+        <h3 id="i13-title">Join the course mailing list</h3>
+        <label for="a-email">Email address <span aria-hidden="true">*</span></label>
+        <input id="a-email" name="email" type="email" required aria-required="true"
+               aria-describedby="a-email-hint i13-error">
+        <small id="a-email-hint" class="muted">We will never share your email.</small>
+        <p id="i13-error" class="error-msg" aria-live="polite"></p>
+        <button type="submit">Subscribe</button>
+      </form>
+    </article>
+
+    <article class="exercise" id="i14">
+      <h2><span class="num">14</span>Progress bar</h2>
+      <label for="course-progress">Course progress:</label>
+      <progress id="course-progress" value="70" max="100">70%</progress> 70%
+    </article>
+
+    <article class="exercise" id="i15">
+      <h2><span class="num">15</span>Download link</h2>
+      <p><a class="btn" href="../assets/files/html-cheatsheet.txt" download><i class="fa-solid fa-download"></i> Download HTML cheat sheet</a></p>
+    </article>
+
+    <article class="exercise" id="i16">
+      <h2><span class="num">16</span>Internal stylesheet</h2>
+      <h3>This heading is pink</h3>
+      <p>This paragraph is teal and larger — both styled from the &lt;style&gt; block in &lt;head&gt;.</p>
+    </article>
+
+    <article class="exercise" id="i17">
+      <h2><span class="num">17</span>Newsletter signup</h2>
+      <form action="#" onsubmit="event.preventDefault(); this.querySelector('.status').textContent = 'Thank you, ' + this.name.value + '!'; this.reset();">
+        <label for="n-name">Name</label>
+        <input id="n-name" name="name" type="text" required>
+        <label for="n-email">Email</label>
+        <input id="n-email" name="email" type="email" required>
+        <button type="submit">Subscribe</button>
+        <p class="status" role="status"></p>
+      </form>
+    </article>
+
+    <article class="exercise" id="i18">
+      <h2><span class="num">18</span>Modal popup</h2>
+      <button type="button" id="open-modal">Open modal</button>
+      <div class="modal-backdrop" id="modal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <h3 id="modal-title">Hello from the modal!</h3>
+          <p>Click the button, press Esc or click outside to close.</p>
+          <button type="button" id="close-modal">Close</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="exercise" id="i19">
+      <h2><span class="num">19</span>Icons with Font Awesome</h2>
+      <p class="icons">
+        <i class="fa-brands fa-html5" title="HTML5"></i>
+        <i class="fa-brands fa-css3-alt" title="CSS3"></i>
+        <i class="fa-brands fa-js" title="JavaScript"></i>
+        <i class="fa-brands fa-react" title="React"></i>
+        <i class="fa-brands fa-github" title="GitHub"></i>
+      </p>
+    </article>
+
+    <article class="exercise" id="i20">
+      <h2><span class="num">20</span>Canvas</h2>
+      <canvas id="shapes" width="320" height="160" aria-label="A purple rectangle and a pink circle" role="img"></canvas>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    Amina Shaidullaeva · PS 02 · Intermediate level ·
+    <a href="../index.html">← Back to all exercises</a>
+  </footer>
+
+  <script>
+    // I18. Modal
+    const modal = document.getElementById("modal");
+    const openBtn = document.getElementById("open-modal");
+    const closeModal = () => { modal.hidden = true; openBtn.focus(); };
+    openBtn.addEventListener("click", () => {
+      modal.hidden = false;
+      document.getElementById("close-modal").focus();
+    });
+    document.getElementById("close-modal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+    // I20. Canvas drawing
+    const ctx = document.getElementById("shapes").getContext("2d");
+    ctx.fillStyle = "#7c3aed";
+    ctx.fillRect(20, 30, 140, 100);
+    ctx.beginPath();
+    ctx.arc(240, 80, 50, 0, Math.PI * 2);
+    ctx.fillStyle = "#db2777";
+    ctx.fill();
+  </script>
+</body>
+</html>

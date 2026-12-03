@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15. Progressive Web App — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/icon.svg">
+  <style>
+    .status-pill { display: inline-block; padding: .3rem .8rem; border-radius: 999px; font-weight: 700; }
+    .online { background: #dcfce7; color: #166534; }
+    .offline { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 15</p>
+      <h1>15. Progressive Web App</h1>
+      <p>A web app manifest + a service worker that caches this page, so it opens even without internet.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <p>Connection: <span id="net" class="status-pill online">online</span></p>
+      <p>Service worker: <strong id="sw-state">checking…</strong></p>
+      <button type="button" id="install" hidden>Install app</button>
+      <h2>How to test</h2>
+      <ol>
+        <li>Open this page once (on GitHub Pages — HTTPS is required).</li>
+        <li>DevTools → Application → Service Workers: it should be “activated”.</li>
+        <li>DevTools → Network → “Offline”, then reload — the page still opens.</li>
+      </ol>
+      <p>Files: <code>advanced/manifest.webmanifest</code>, <code>advanced/sw.js</code>.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="14-dark-mode.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="16-dashboard.html">Next →</a></p>
+  </footer>
+  <script>
+    const net = document.getElementById("net");
+    const updateNet = () => {
+      net.textContent = navigator.onLine ? "online" : "offline";
+      net.className = "status-pill " + (navigator.onLine ? "online" : "offline");
+    };
+    addEventListener("online", updateNet);
+    addEventListener("offline", updateNet);
+    updateNet();
+
+    const swState = document.getElementById("sw-state");
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js")
+        .then(() => navigator.serviceWorker.ready)
+        .then(() => (swState.textContent = "active — this page works offline ✅"))
+        .catch((err) => (swState.textContent = "not registered (" + err.message + ")"));
+    } else {
+      swState.textContent = "not supported in this browser";
+    }
+
+    let deferredPrompt;
+    const installBtn = document.getElementById("install");
+    addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.hidden = false;
+    });
+    installBtn.addEventListener("click", async () => {
+      installBtn.hidden = true;
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>

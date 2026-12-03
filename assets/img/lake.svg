@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1488cc"/><stop offset="1" stop-color="#2b32b2"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#g)"/>
+  <circle cx="470" cy="110" r="60" fill="#fff" fill-opacity=".35"/>
+  <path d="M0 320 L150 200 L260 290 L380 170 L600 330 L600 400 L0 400Z" fill="#fff" fill-opacity=".25"/>
+  <text x="40" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#fff">Issyk-Kul</text>
+</svg>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8. Client-side Validation Form — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 8</p>
+      <h1>8. Client-side Validation Form</h1>
+      <p>HTML5 input types and attributes (required, pattern, min/max) + JavaScript Constraint Validation API for custom messages.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="card">
+      <form id="reg" novalidate>
+        <label for="v-name">Name</label>
+        <input id="v-name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="v-name-err">
+        <p class="error-msg" id="v-name-err" aria-live="polite"></p>
+
+        <label for="v-email">Email</label>
+        <input id="v-email" name="email" type="email" required autocomplete="email" aria-describedby="v-email-err">
+        <p class="error-msg" id="v-email-err" aria-live="polite"></p>
+
+        <label for="v-phone">Phone (+996 XXX XXX XXX)</label>
+        <input id="v-phone" name="phone" type="tel" required pattern="\+996\s?\d{3}\s?\d{3}\s?\d{3}" placeholder="+996 555 123 456" aria-describedby="v-phone-err">
+        <p class="error-msg" id="v-phone-err" aria-live="polite"></p>
+
+        <label for="v-age">Age</label>
+        <input id="v-age" name="age" type="number" required min="16" max="99" aria-describedby="v-age-err">
+        <p class="error-msg" id="v-age-err" aria-live="polite"></p>
+
+        <label for="v-site">Website (optional)</label>
+        <input id="v-site" name="site" type="url" placeholder="https://" aria-describedby="v-site-err">
+        <p class="error-msg" id="v-site-err" aria-live="polite"></p>
+
+        <button type="submit">Register</button>
+        <p id="v-status" role="status"></p>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="07-svg.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="09-loader.html">Next →</a></p>
+  </footer>
+  <script>
+    const form = document.getElementById("reg");
+    const messages = {
+      name: { valueMissing: "Name is required.", tooShort: "Name must be at least 2 characters." },
+      email: { valueMissing: "Email is required.", typeMismatch: "Enter a valid email address." },
+      phone: { valueMissing: "Phone is required.", patternMismatch: "Format: +996 555 123 456." },
+      age: { valueMissing: "Age is required.", rangeUnderflow: "You must be at least 16.", rangeOverflow: "Age must be under 100.", badInput: "Enter a number." },
+      site: { typeMismatch: "URL must start with http:// or https://." },
+    };
+    function check(input) {
+      const v = input.validity;
+      const key = Object.keys(messages[input.name]).find((k) => v[k]);
+      const msg = key ? messages[input.name][key] : "";
+      document.getElementById(input.id + "-err").textContent = msg;
+      input.classList.toggle("invalid", !!msg);
+      input.classList.toggle("valid", !msg && input.value !== "");
+      input.setAttribute("aria-invalid", String(!!msg));
+      return !msg;
+    }
+    form.querySelectorAll("input").forEach((i) => {
+      i.addEventListener("blur", () => check(i));
+      i.addEventListener("input", () => { if (i.classList.contains("invalid")) check(i); });
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inputs = [...form.querySelectorAll("input")];
+      const ok = inputs.map(check).every(Boolean);
+      document.getElementById("v-status").textContent = ok ? "✅ All fields are valid!" : "Please fix the errors above.";
+      if (!ok) form.querySelector(".invalid").focus();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18. Infinite Scrolling — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .feed { display: grid; gap: .75rem; }
+    .feed .card { margin: 0; }
+    #sentinel { text-align: center; padding: 1.5rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 18</p>
+      <h1>18. Infinite Scrolling</h1>
+      <p>When the bottom “sentinel” becomes visible, IntersectionObserver loads the next 10 posts (up to 100).</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="feed" id="feed" aria-live="polite"></div>
+    <div id="sentinel">Loading…</div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="17-file-upload.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="19-localization.html">Next →</a></p>
+  </footer>
+  <script>
+    const feed = document.getElementById("feed");
+    const sentinel = document.getElementById("sentinel");
+    const topics = ["HTML", "CSS", "JavaScript", "React", "Git", "Accessibility", "UX", "Performance"];
+    const PAGE = 10, MAX = 100;
+    let loaded = 0, busy = false;
+
+    function loadMore() {
+      if (busy || loaded >= MAX) return;
+      busy = true;
+      setTimeout(() => { // simulate a network request
+        for (let i = 0; i < PAGE && loaded < MAX; i++) {
+          loaded++;
+          const topic = topics[loaded % topics.length];
+          const post = document.createElement("article");
+          post.className = "card";
+          post.innerHTML = `<h3>Post #${loaded}: Tips about ${topic}</h3><p class="muted">Auto-loaded while scrolling.</p>`;
+          feed.append(post);
+        }
+        busy = false;
+        if (loaded >= MAX) { sentinel.textContent = "You reached the end 🎉"; observer.disconnect(); return; }
+        // On tall screens the new posts may not push the sentinel out of view — keep loading
+        if (sentinel.getBoundingClientRect().top < innerHeight + 200) loadMore();
+      }, 400);
+    }
+    const observer = new IntersectionObserver((entries) => { if (entries[0].isIntersecting) loadMore(); }, { rootMargin: "200px" });
+    observer.observe(sentinel);
+  </script>
+</body>
+</html>

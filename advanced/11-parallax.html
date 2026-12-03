@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11. Parallax Scrolling — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .parallax { min-height: 70vh; background-image: url("../assets/img/parallax.svg"); background-attachment: fixed; background-size: cover; background-position: center; display: grid; place-items: center; }
+    .parallax.p2 { background-image: url("../assets/img/lake.svg"); }
+    .parallax.p3 { background-image: url("../assets/img/desert.svg"); }
+    .parallax h2 { color: #fff; font-size: clamp(2rem, 6vw, 4rem); text-shadow: 0 4px 20px rgb(0 0 0 / .5); margin: 0; }
+    .content-band { padding: 3rem 1.5rem; max-width: 760px; margin: 0 auto; }
+    /* Mobile browsers ignore fixed backgrounds — fall back to normal scrolling */
+    @media (max-width: 700px), (hover: none) { .parallax { background-attachment: scroll; } }
+    main.container { max-width: none; padding: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 11</p>
+      <h1>11. Parallax Scrolling</h1>
+      <p>Pure CSS: background-attachment: fixed makes the backgrounds move slower than the content.</p>
+    </div>
+  </header>
+  <main class="container">
+    <section class="parallax"><h2>Scroll down</h2></section>
+    <section class="content-band">
+      <h2>Layer one</h2>
+      <p>The background image stays fixed while the text scrolls over it. This creates a sense of depth called the parallax effect.</p>
+    </section>
+    <section class="parallax p2"><h2>Issyk-Kul</h2></section>
+    <section class="content-band">
+      <h2>Layer two</h2>
+      <p>On phones <code>background-attachment: fixed</code> is not supported well, so a media query turns it off.</p>
+    </section>
+    <section class="parallax p3"><h2>Song-Kul</h2></section>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="10-sticky-footer.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="12-sticky-sidebar.html">Next →</a></p>
+  </footer>
+</body>
+</html>

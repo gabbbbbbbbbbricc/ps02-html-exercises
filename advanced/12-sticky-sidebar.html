@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12. Single Page with Sticky Sidebar — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    .spa { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: start; }
+    @media (max-width: 720px) { .spa { grid-template-columns: 1fr; } .sidebar { position: static !important; } }
+    .sidebar { position: sticky; top: 1rem; }
+    .sidebar ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .25rem; }
+    .sidebar a { display: block; padding: .5rem .75rem; border-radius: 8px; text-decoration: none; color: var(--text); }
+    .sidebar a.active { background: var(--accent); color: #fff; }
+    .spa section { min-height: 70vh; scroll-margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 12</p>
+      <h1>12. Single Page with Sticky Sidebar</h1>
+      <p>Sidebar stays visible while scrolling; the current section is highlighted (IntersectionObserver).</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="spa">
+      <nav class="card sidebar" aria-label="Page sections">
+        <ul>
+          <li><a href="#intro" class="active">Introduction</a></li>
+          <li><a href="#html">HTML</a></li>
+          <li><a href="#css">CSS</a></li>
+          <li><a href="#js">JavaScript</a></li>
+          <li><a href="#react">React</a></li>
+        </ul>
+      </nav>
+      <div>
+        <section id="intro" class="card"><h2>Introduction</h2><p>This single page is split into sections. Use the sidebar to jump between them.</p></section>
+        <section id="html" class="card"><h2>HTML</h2><p>Structure and meaning of content.</p></section>
+        <section id="css" class="card"><h2>CSS</h2><p>Presentation: colors, layout, responsiveness.</p></section>
+        <section id="js" class="card"><h2>JavaScript</h2><p>Behavior and interactivity.</p></section>
+        <section id="react" class="card"><h2>React</h2><p>Components for building user interfaces.</p></section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="11-parallax.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="13-complex-form.html">Next →</a></p>
+  </footer>
+  <script>
+    const links = document.querySelectorAll(".sidebar a");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => {
+          const active = a.getAttribute("href") === "#" + entry.target.id;
+          a.classList.toggle("active", active);
+          if (active) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".spa section").forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>

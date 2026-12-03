@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Multipage Website</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .mp-nav { display: flex; gap: .5rem; padding: .75rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .mp-nav a { padding: .35rem .9rem; border-radius: 999px; text-decoration: none; }
+    .mp-nav a[aria-current="page"] { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="intermediate.html">Intermediate</a> / Exercise 1</p>
+      <h1>Home</h1>
+      <p>Intermediate exercise 1 — a basic website with three pages and navigation links.</p>
+    </div>
+  </header>
+  <nav class="mp-nav" aria-label="Main">
+    <a href="home.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <main class="container">
+    <section class="card">
+      <h2>Welcome!</h2>
+      <p>This is a small three-page website. Use the navigation above to switch between Home, About and Contact.</p>
+      <img src="../assets/img/mountains.svg" alt="Illustration of mountains at sunset" width="600" height="400">
+    </section>
+  </main>
+  <footer class="site-footer">Amina Shaidullaeva · Multipage website</footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!-- B6. HTML comment: this page contains solutions to the 20 beginner-level HTML exercises (PS 02). -->
+<!DOCTYPE html>
+<!-- B18. Language of the document is set with the lang attribute -->
+<html lang="en">
+<head>
+  <!-- B11. Metadata: character set + viewport for responsive design -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beginner-level HTML exercises">
+  <!-- B1. Page title -->
+  <title>My First Webpage</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- B12. Header with an h1 -->
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="index.html">PS 02</a> / Beginner</p>
+      <!-- B1. h1 heading -->
+      <h1>Hello, World!</h1>
+      <p>Beginner level · exercises 1–20. The whole page is one "My First Webpage" built step by step.</p>
+    </div>
+  </header>
+
+  <!-- B15. Navigation menu: an unordered list with links -->
+  <nav class="container" aria-label="Exercises">
+    <ul class="ex-grid">
+      <li><a href="#b2">2. Paragraphs</a></li>
+      <li><a href="#b3">3. Image</a></li>
+      <li><a href="#b4">4. Unordered list</a></li>
+      <li><a href="#b5">5. Link</a></li>
+      <li><a href="#b7">7. Table</a></li>
+      <li><a href="#b8">8. Button</a></li>
+      <li><a href="#b9">9. Bold &amp; italic</a></li>
+      <li><a href="#b10">10. Form</a></li>
+      <li><a href="#b13">13. Line break</a></li>
+      <li><a href="#b14">14. Ordered list</a></li>
+      <li><a href="#b16">16. Strong</a></li>
+      <li><a href="#b17">17. Horizontal line</a></li>
+      <li><a href="#b19">19. Definition list</a></li>
+      <li><a href="#b20">20. Video</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="exercise" id="b1">
+      <h2><span class="num">1</span>Basic HTML page</h2>
+      <p class="task">Title "My First Webpage" + h1 "Hello, World!" — see the browser tab and the page header above.</p>
+    </section>
+
+    <section class="exercise" id="b2">
+      <h2><span class="num">2</span>Paragraphs</h2>
+      <p>HTML stands for HyperText Markup Language. It describes the structure of a web page.</p>
+      <p>A browser downloads the HTML file, builds the DOM tree and draws the page on the screen.</p>
+      <p>Together with CSS and JavaScript, HTML is one of the three core technologies of the web.</p>
+    </section>
+
+    <section class="exercise" id="b3">
+      <h2><span class="num">3</span>Image with alt text</h2>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/240px-HTML5_logo_and_wordmark.svg.png"
+           alt="Orange HTML5 shield logo" width="160" height="160">
+    </section>
+
+    <section class="exercise" id="b4">
+      <h2><span class="num">4</span>Unordered list</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+    </section>
+
+    <section class="exercise" id="b5">
+      <h2><span class="num">5</span>Hyperlink</h2>
+      <p>Visit <a href="https://www.example.com" target="_blank" rel="noopener">www.example.com</a>.</p>
+    </section>
+
+    <section class="exercise" id="b6">
+      <h2><span class="num">6</span>HTML comments</h2>
+      <p class="task">A comment explaining the purpose of the document is at the very top of the source code (View page source / Ctrl+U).</p>
+      <!-- Comments are not displayed by the browser -->
+    </section>
+
+    <section class="exercise" id="b7">
+      <h2><span class="num">7</span>Table 2 × 2</h2>
+      <table>
+        <tr>
+          <td>Name</td>
+          <td>Amina</td>
+        </tr>
+        <tr>
+          <td>Course</td>
+          <td>Web Programming 1</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="exercise" id="b8">
+      <h2><span class="num">8</span>Button</h2>
+      <button type="button">Click Me!</button>
+    </section>
+
+    <section class="exercise" id="b9">
+      <h2><span class="num">9</span>Bold and italic text</h2>
+      <p>Learning <b>HTML</b> is the <i>first step</i> to becoming a <b><i>front-end developer</i></b>.</p>
+    </section>
+
+    <section class="exercise" id="b10">
+      <h2><span class="num">10</span>Simple form</h2>
+      <form action="#" onsubmit="event.preventDefault(); this.querySelector('output').value = 'Thanks, ' + this.name.value + '!';">
+        <label for="b10-name">Name</label>
+        <input type="text" id="b10-name" name="name" required>
+        <button type="submit">Submit</button>
+        <output></output>
+      </form>
+    </section>
+
+    <section class="exercise" id="b11">
+      <h2><span class="num">11</span>Metadata</h2>
+      <p class="task">&lt;meta charset="UTF-8"&gt; and &lt;meta name="viewport" …&gt; are inside &lt;head&gt;.</p>
+    </section>
+
+    <section class="exercise" id="b12">
+      <h2><span class="num">12</span>Header and footer</h2>
+      <p class="task">The page has a &lt;header&gt; with an h1 at the top and a &lt;footer&gt; with an h3 at the bottom.</p>
+    </section>
+
+    <section class="exercise" id="b13">
+      <h2><span class="num">13</span>Line break</h2>
+      <p>Engineering College<br>Bishkek, Kyrgyzstan<br>Web Programming 1</p>
+    </section>
+
+    <section class="exercise" id="b14">
+      <h2><span class="num">14</span>Ordered list — recipe for green tea</h2>
+      <ol>
+        <li>Boil water and let it cool to about 80 °C.</li>
+        <li>Put one teaspoon of green tea into a teapot.</li>
+        <li>Pour the water over the leaves.</li>
+        <li>Wait 2–3 minutes.</li>
+        <li>Pour into a cup and enjoy.</li>
+      </ol>
+    </section>
+
+    <section class="exercise" id="b15">
+      <h2><span class="num">15</span>Navigation menu</h2>
+      <p class="task">The menu above (&lt;nav&gt; + &lt;ul&gt; of links) jumps to each exercise.</p>
+    </section>
+
+    <section class="exercise" id="b16">
+      <h2><span class="num">16</span>Strong emphasis</h2>
+      <p>Always add an <strong>alt attribute</strong> to every image.</p>
+    </section>
+
+    <section class="exercise" id="b17">
+      <h2><span class="num">17</span>Horizontal line</h2>
+      <p>Section one.</p>
+      <hr>
+      <p>Section two.</p>
+    </section>
+
+    <section class="exercise" id="b18">
+      <h2><span class="num">18</span>Document language</h2>
+      <p class="task">&lt;html lang="en"&gt; tells browsers and screen readers that the page is in English.</p>
+    </section>
+
+    <section class="exercise" id="b19">
+      <h2><span class="num">19</span>Definition list</h2>
+      <dl>
+        <dt>HTML</dt>
+        <dd>Markup language that describes the structure of a page.</dd>
+        <dt>CSS</dt>
+        <dd>Style sheet language that describes how the page looks.</dd>
+        <dt>JavaScript</dt>
+        <dd>Programming language that makes the page interactive.</dd>
+      </dl>
+    </section>
+
+    <section class="exercise" id="b20">
+      <h2><span class="num">20</span>Video</h2>
+      <video controls width="480" preload="metadata">
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </section>
+  </main>
+
+  <!-- B12. Footer with an h3 -->
+  <footer class="site-footer">
+    <h3>Amina Shaidullaeva · PS 02 · Beginner level</h3>
+    <a href="index.html">← Back to all exercises</a>
+  </footer>
+</body>
+</html>

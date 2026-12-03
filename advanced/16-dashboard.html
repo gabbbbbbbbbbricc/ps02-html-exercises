@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16. Dashboard with Charts — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .kpi { margin: 0; }
+    .kpi .value { font-size: 1.8rem; font-weight: 800; }
+    .charts { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+    @media (max-width: 800px) { .charts { grid-template-columns: 1fr; } }
+    .chart-box { position: relative; height: 300px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 16</p>
+      <h1>16. Dashboard with Charts and Graphs</h1>
+      <p>Chart.js renders a line, doughnut and bar chart. “Refresh data” generates new random numbers.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="kpis">
+      <div class="card kpi"><div class="muted">Students</div><div class="value" id="k-students">0</div></div>
+      <div class="card kpi"><div class="muted">Avg. GPA</div><div class="value" id="k-grade">0</div></div>
+      <div class="card kpi"><div class="muted">Attendance</div><div class="value" id="k-att">0%</div></div>
+      <div class="card kpi"><div class="muted">Submissions</div><div class="value" id="k-sub">0</div></div>
+    </div>
+    <p><button type="button" id="refresh">Refresh data</button></p>
+    <div class="charts">
+      <div class="card"><h2>Weekly submissions</h2><div class="chart-box"><canvas id="line" aria-label="Line chart of weekly submissions" role="img"></canvas></div></div>
+      <div class="card"><h2>Grades</h2><div class="chart-box"><canvas id="doughnut" aria-label="Doughnut chart of grade distribution" role="img"></canvas></div></div>
+    </div>
+    <div class="card"><h2>Average score by topic</h2><div class="chart-box"><canvas id="bar" aria-label="Bar chart of average score by topic" role="img"></canvas></div></div>
+    <p id="chart-error" class="error-msg"></p>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="15-pwa.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="17-file-upload.html">Next →</a></p>
+  </footer>
+  <script>
+    const rand = (min, max) => Math.round(min + Math.random() * (max - min));
+    const weeks = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"];
+    const topics = ["HTML", "CSS", "Bootstrap", "JS", "Functions", "React"];
+
+    function kpis() {
+      document.getElementById("k-students").textContent = rand(25, 40);
+      document.getElementById("k-grade").textContent = (rand(70, 95) / 10 / 2.5).toFixed(1);
+      document.getElementById("k-att").textContent = rand(75, 98) + "%";
+      document.getElementById("k-sub").textContent = rand(150, 300);
+    }
+    kpis();
+
+    if (!window.Chart) {
+      document.getElementById("chart-error").textContent = "Chart.js could not be loaded (no internet connection).";
+    } else {
+      const purple = "#7c3aed", pink = "#db2777";
+      const line = new Chart(document.getElementById("line"), {
+        type: "line",
+        data: { labels: weeks, datasets: [{ label: "Submissions", data: weeks.map(() => rand(15, 40)), borderColor: purple, backgroundColor: "rgba(124,58,237,.15)", fill: true, tension: .35 }] },
+        options: { maintainAspectRatio: false },
+      });
+      const doughnut = new Chart(document.getElementById("doughnut"), {
+        type: "doughnut",
+        data: { labels: ["A", "B", "C", "F"], datasets: [{ data: [rand(5, 12), rand(8, 15), rand(3, 8), rand(0, 4)], backgroundColor: [purple, pink, "#f59e0b", "#94a3b8"] }] },
+        options: { maintainAspectRatio: false },
+      });
+      const bar = new Chart(document.getElementById("bar"), {
+        type: "bar",
+        data: { labels: topics, datasets: [{ label: "Average score", data: topics.map(() => rand(60, 98)), backgroundColor: pink, borderRadius: 6 }] },
+        options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } },
+      });
+      document.getElementById("refresh").addEventListener("click", () => {
+        kpis();
+        line.data.datasets[0].data = weeks.map(() => rand(15, 40));
+        doughnut.data.datasets[0].data = [rand(5, 12), rand(8, 15), rand(3, 8), rand(0, 4)];
+        bar.data.datasets[0].data = topics.map(() => rand(60, 98));
+        [line, doughnut, bar].forEach((c) => c.update());
+      });
+    }
+  </script>
+</body>
+</html>

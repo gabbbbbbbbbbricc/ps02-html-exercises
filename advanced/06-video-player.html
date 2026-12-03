@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. Custom Video Player — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .player { max-width: 720px; background: #000; border-radius: 14px; overflow: hidden; }
+    .player video { display: block; width: 100%; }
+    .controls { display: flex; align-items: center; gap: .75rem; padding: .6rem .9rem; background: #1f1b2e; color: #fff; flex-wrap: wrap; }
+    .controls button { background: rgb(255 255 255 / .12); padding: .4rem .8rem; }
+    .controls input[type=range] { accent-color: var(--accent); }
+    #seek { flex: 1; min-width: 120px; }
+    .time { font-variant-numeric: tabular-nums; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 6</p>
+      <h1>6. Custom Video Player</h1>
+      <p>Native controls are hidden; play/pause, seek, mute and volume are written in JavaScript.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="player">
+      <video id="video" preload="metadata" playsinline>
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <div class="controls">
+        <button type="button" id="play" aria-label="Play">▶</button>
+        <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+        <span class="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></span>
+        <button type="button" id="mute" aria-label="Mute">🔊</button>
+        <label class="visually-hidden" for="volume">Volume</label>
+        <input type="range" id="volume" min="0" max="1" step="0.05" value="1">
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p><a href="05-multistep-form.html">← Previous</a> · <a href="../index.html#advanced">All exercises</a> · <a href="07-svg.html">Next →</a></p>
+  </footer>
+  <script>
+    const v = document.getElementById("video");
+    const play = document.getElementById("play"), seek = document.getElementById("seek");
+    const mute = document.getElementById("mute"), volume = document.getElementById("volume");
+    const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+    const togglePlay = () => (v.paused ? v.play() : v.pause());
+    play.addEventListener("click", togglePlay);
+    v.addEventListener("click", togglePlay);
+    v.addEventListener("play", () => { play.textContent = "⏸"; play.setAttribute("aria-label", "Pause"); });
+    v.addEventListener("pause", () => { play.textContent = "▶"; play.setAttribute("aria-label", "Play"); });
+    v.addEventListener("loadedmetadata", () => (document.getElementById("dur").textContent = fmt(v.duration)));
+    v.addEventListener("timeupdate", () => {
+      seek.value = (v.currentTime / v.duration) * 100 || 0;
+      document.getElementById("cur").textContent = fmt(v.currentTime);
+    });
+    seek.addEventListener("input", () => (v.currentTime = (seek.value / 100) * v.duration));
+    volume.addEventListener("input", () => { v.volume = volume.value; v.muted = v.volume === 0; });
+    mute.addEventListener("click", () => (v.muted = !v.muted));
+    v.addEventListener("volumechange", () => {
+      mute.textContent = v.muted ? "🔇" : "🔊";
+      mute.setAttribute("aria-label", v.muted ? "Unmute" : "Mute");
+    });
+  </script>
+</body>
+</html>

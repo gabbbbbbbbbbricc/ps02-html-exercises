@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. E-commerce Product Page — Advanced HTML — PS 02</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; }
+    @media (max-width: 760px) { .product { grid-template-columns: 1fr; } }
+    .main-img { width: 100%; border-radius: 14px; aspect-ratio: 3/2; object-fit: cover; }
+    .thumbs { display: flex; gap: .5rem; margin-top: .5rem; }
+    .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; width: 90px; }
+    .thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+    .thumbs img { display: block; aspect-ratio: 3/2; object-fit: cover; }
+    .price { font-size: 2rem; font-weight: 800; }
+    .old-price { text-decoration: line-through; color: var(--muted); margin-left: .5rem; }
+    .qty { display: flex; align-items: center; gap: .5rem; margin: 1rem 0; }
+    .qty input { width: 80px; }
+    .cart-badge { position: fixed; top: 1rem; right: 1rem; background: var(--accent-2); color: #fff; padding: .4rem .9rem; border-radius: 999px; font-weight: 700; }
+    .rating { color: #f59e0b; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <p class="breadcrumb"><a href="../index.html">PS 02</a> / <a href="../index.html#advanced">Advanced</a> / Exercise 1</p>
+      <h1>1. E-commerce Product Page</h1>
+      <p>Product images, description, price and a working “Add to Cart” button.</p>
+    </div>
+  </header>
+  <main class="container">
+    <div class="cart-badge" aria-live="polite">🛒 Cart: <span id="cart-count">0</span></div>
+    <article class="card product" itemscope itemtype="https://schema.org/Product">
+      <div>
+        <img id="main-img" class="main-img" src="../assets/img/headphones-1.svg" alt="Wireless headphones, front view" itemprop="image">
+        <div class="thumbs" role="group" aria-label="Product images">
+          <button type="button" aria-pressed="true" data-src="../assets/img/headphones-1.svg" data-alt="Wireless headphones, front view"><img src="../assets/img/headphones-1.svg" alt=""><span class="visually-hidden">Front view</span></button>
+          <button type="button" aria-pressed="false" data-src="../assets/img/headphones-2.svg" data-alt="Wireless headphones, side view"><img src="../assets/img/headphones-2.svg" alt=""><span class="visually-hidden">Side view</span></button>
+          <button type="button" aria-pressed="false" data-src="../assets/img/headphones-3.svg" data-alt="Charging case"><img src="../assets/img/headphones-3.svg" alt=""><span class="visually-hidden">Case</span></button>
+        </div>
+      </div>
+      <div>
+        <h2 itemprop="name">SoundWave Pro Wireless Headphones</h2>
+        <p class="rating" aria-label="Rating 4.5 out of 5">★★★★½ <span class="muted">(128 reviews)</span></p>
+        <p><span class="price" itemprop="offers" itemscope itemtype="https://schema.org/Offer"><span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="89.99">89.99</span></span><span class="old-price">$119.99</span></p>
+        <p itemprop="description">Over-ear Bluetooth headphones with active noise cancelling, 40 hours of battery life and a soft memory-foam headband. Perfect for studying, travelling and long coding sessions.</p>
+        <ul>
+          <li>Active noise cancelling</li>
+          <li>Bluetooth 5.3, 40 h battery</li>
+          <li>USB-C fast charging</li>
+        </ul>
+        <label for="color">Color</label>
+        <select id="color">
+          <option>Midnight black</option>
+          <option>Berry purple</option>
+          <option>Forest green</option>
+        </select>
+        <div class="qty">
+          <label for="qty">Quantity</label>
+          <input id="qty" type="number" min="1" max="10" value="1">
+        </div>
+        <button type="button" id="add-to-cart">Add to Cart</button>
+        <p id="cart-msg" class="muted" role="status"></p>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>Amina Shaidullaeva · PS 02 · Advanced level</p>
+    <p> <a href="../index.html#advanced">All exercises</a> · <a href="02-navbar.html">Next →</a></p>
+  </footer>
+  <script>
+    const mainImg = document.getElementById("main-img");
+    document.querySelectorAll(".thumbs button").forEach((btn, _, all) => {
+      btn.addEventListener("click", () => {
+        all.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        mainImg.src = btn.dataset.src;
+        mainImg.alt = btn.dataset.alt;
+      });
+    });
+    let cart = 0;
+    document.getElementById("add-to-cart").addEventListener("click", () => {
+      const qty = Math.max(1, Math.min(10, Number(document.getElementById("qty").value) || 1));
+      cart += qty;
+      document.getElementById("cart-count").textContent = cart;
+      document.getElementById("cart-msg").textContent =
+        `Added ${qty} × SoundWave Pro (${document.getElementById("color").value}) to your cart.`;
+    });
+  </script>
+</body>
+</html>
